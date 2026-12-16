@@ -33,7 +33,7 @@ class Command(BaseCommand):
         )
 
         # Суперпользователь административной панели
-        admin_user, created_admin = User.objects.get_or_create(
+        admin_user, _ = User.objects.update_or_create(
             username="admin",
             defaults={
                 "email": "admin@familymenu.local",
@@ -43,9 +43,8 @@ class Command(BaseCommand):
                 "is_superuser": True,
             },
         )
-        if created_admin:
-            admin_user.set_password("AdminPass123!")
-            admin_user.save()
+        admin_user.set_password("1234")
+        admin_user.save()
 
         # Группа «Менеджеры семьи» с правами (ПР14, п. 5.1.10)
         managers_group, _ = Group.objects.get_or_create(
@@ -61,32 +60,30 @@ class Command(BaseCommand):
         )
         managers_group.permissions.set(perms)
 
-        # Пользователь А (менеджер семьи, у него >6 активных рецептов для показа пагинации)
-        user_anna, created_a = User.objects.get_or_create(
-            username="anna",
+        # Пользователь manager (менеджер семьи, >6 активных рецептов для пагинации)
+        user_anna, _ = User.objects.update_or_create(
+            username="manager",
             defaults={
-                "email": "anna@familymenu.local",
-                "name": "Анна Иванова",
+                "email": "manager@familymenu.local",
+                "name": "Менеджер семьи",
                 "family": family_ivanov,
             },
         )
-        if created_a:
-            user_anna.set_password("FamilyPass123!")
-            user_anna.save()
+        user_anna.set_password("1234")
+        user_anna.save()
         user_anna.groups.add(managers_group)
 
-        # Пользователь Б (обычный пользователь из другой семьи для проверки 404 на чужие записи)
-        user_boris, created_b = User.objects.get_or_create(
-            username="boris",
+        # Пользователь user (обычный пользователь из другой семьи для проверки 404)
+        user_boris, _ = User.objects.update_or_create(
+            username="user",
             defaults={
-                "email": "boris@familymenu.local",
-                "name": "Борис Петров",
+                "email": "user@familymenu.local",
+                "name": "Обычный пользователь",
                 "family": family_petrov,
             },
         )
-        if created_b:
-            user_boris.set_password("FamilyPass123!")
-            user_boris.save()
+        user_boris.set_password("1234")
+        user_boris.save()
 
         # Ингредиенты
         ingredients_spec = [
@@ -295,9 +292,9 @@ class Command(BaseCommand):
                     defaults={"amount": amount},
                 )
 
-        # Рецепты Бориса (для демонстрации защиты 404 от чужого пользователя)
+        # Рецепты обычного пользователя user (для демонстрации защиты 404)
         boris_rec, _ = Recipe.objects.get_or_create(
-            title="Быстрые сырники Бориса",
+            title="Быстрые домашние сырники",
             author=user_boris,
             defaults={
                 "dish": dish_map["Творожные сырники"],
@@ -305,7 +302,7 @@ class Command(BaseCommand):
                 "servings": 2,
                 "cooking_time": 18,
                 "status": Recipe.Status.ACTIVE,
-                "instructions": "Личный рецепт Бориса Петрова.",
+                "instructions": "Личный рецепт второго пользователя.",
             },
         )
         RecipeIngredient.objects.get_or_create(
@@ -317,6 +314,6 @@ class Command(BaseCommand):
         self.stdout.write(
             self.style.SUCCESS(
                 "Демо-данные успешно созданы! Аккаунты: "
-                "admin / AdminPass123!, anna / FamilyPass123! (менеджер), boris / FamilyPass123!"
+                "admin / 1234, manager / 1234 (менеджер), user / 1234"
             )
         )
