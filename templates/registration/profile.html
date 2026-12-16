@@ -1,0 +1,50 @@
+{% extends "homepage/base.html" %}
+
+{% block content %}
+<div class="row justify-content-center mt-4">
+    <div class="col-md-7 col-lg-5">
+        <div class="bg-white rounded-4 shadow-sm border p-4">
+            <h1 class="h3 fw-bold mb-4">{{ title|default:"Мой профиль" }}</h1>
+
+            <div class="mb-3">
+                <label class="form-label">Логин</label>
+                <input
+                    type="text"
+                    class="form-control bg-light"
+                    value="{{ object.username }}"
+                    readonly
+                >
+            </div>
+
+            <form method="post">
+                {% csrf_token %}
+
+                {% for field in form %}
+                    <div class="mb-3">
+                        <label for="{{ field.id_for_label }}" class="form-label">
+                            {{ field.label }}
+                        </label>
+                        {{ field }}
+                        {% for error in field.errors %}
+                            <div class="text-danger small">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                {% endfor %}
+
+                {% for error in form.non_field_errors %}
+                    <div class="alert alert-danger">{{ error }}</div>
+                {% endfor %}
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary">
+                        Сохранить изменения
+                    </button>
+                    <a href="{% url 'users:password_change' %}" class="btn btn-outline-secondary">
+                        Сменить пароль
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
