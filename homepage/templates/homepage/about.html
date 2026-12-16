@@ -1,0 +1,19 @@
+{% extends "homepage/base.html" %}
+
+{% block content %}
+<div class="bg-white p-4 p-md-5 rounded-4 shadow-sm border">
+    <h1 class="h2 fw-bold mb-2">{{ title }}</h1>
+    <p class="text-muted mb-4">{{ project_subtitle }}</p>
+
+    <h2 class="h5 fw-bold">Предметная область и сущности</h2>
+    <ul>
+        <li><strong>Семья (Family)</strong> — объединение пользователей с кодом приглашения и описанием традиций.</li>
+        <li><strong>Пользователь (User)</strong> — кастомная модель на базе <code>AbstractUser</code> с именем и связью с семьёй.</li>
+        <li><strong>Блюдо (Dish)</strong> — карточка семейного блюда с категорией, временем готовки, фото и ЧПУ (slug).</li>
+        <li><strong>Рецепт (Recipe)</strong> — авторский рецепт приготовления блюда со статусом, датой и порциями.</li>
+        <li><strong>Ингредиент (Ingredient / RecipeIngredient)</strong> — справочник продуктов и точные пропорции в рецепте.</li>
+    </ul>
+
+    <a href="{% url 'index' %}" class="btn btn-outline-primary mt-2">На главную</a>
+</div>
+{% endblock %}

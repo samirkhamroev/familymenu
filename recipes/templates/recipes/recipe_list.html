@@ -1,0 +1,132 @@
+{% extends "homepage/base.html" %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+    <div>
+        <h1 class="h2 fw-bold mb-1">{{ title }}</h1>
+        <p class="text-muted mb-0">{{ page_description }}</p>
+    </div>
+    <a href="{% url 'recipes:recipe_create' %}" class="btn btn-success">
+        + Создать рецепт
+    </a>
+</div>
+
+{% if error %}
+    <div class="alert alert-danger">{{ error }}</div>
+{% endif %}
+
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-body">
+        <form method="get" class="row g-3 align-items-end">
+            <div class="col-md-4 filter-field">
+                {{ form.date.label_tag }}
+                {{ form.date }}
+                {% for err in form.date.errors %}
+                    <div class="text-danger small">{{ err }}</div>
+                {% endfor %}
+            </div>
+            <div class="col-md-4 filter-field">
+                {{ form.dish.label_tag }}
+                {{ form.dish }}
+                {% for err in form.dish.errors %}
+                    <div class="text-danger small">{{ err }}</div>
+                {% endfor %}
+            </div>
+            <div class="col-md-2 filter-field">
+                {{ form.sort.label_tag }}
+                {{ form.sort }}
+            </div>
+            <div class="col-md-2 d-flex gap-2">
+                <button type="submit" class="btn btn-primary w-100">Применить</button>
+                <a href="{% url 'recipes:recipes' %}" class="btn btn-outline-secondary">Сброс</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<p class="text-muted small mb-3">
+    Всего активных рецептов по выбранным условиям: <strong>{{ total_recipes }}</strong>
+</p>
+
+<div class="d-grid gap-3">
+    {% for recipe in recipes %}
+        <article class="card recipe-card border-0 shadow-sm">
+            <div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-3">
+                <div>
+                    <div class="d-flex align-items-center gap-2 mb-1">
+                        <span class="badge text-bg-primary">{{ recipe.dish_name }}</span>
+                        <span class="text-muted small">Дата меню: <strong>{{ recipe.planned_date }}</strong></span>
+                    </div>
+                    <h2 class="h5 fw-bold mb-1">
+                        <a href="{% url 'recipes:detail' recipe_id=recipe.id %}" class="text-decoration-none text-dark">
+                            {{ recipe.title }}
+                        </a>
+                    </h2>
+                    <p class="text-muted small mb-0">
+                        Время: {{ recipe.cooking_time }} мин ·
+                        Порций: {{ recipe.servings }} ·
+                        Ингредиентов: {{ recipe.ingredients_count }} ·
+                        Автор: {{ recipe.author_name }}
+                    </p>
+                </div>
+
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="{% url 'recipes:detail' recipe_id=recipe.id %}" class="btn btn-sm btn-outline-primary">
+                        Подробнее
+                    </a>
+                    <a href="{% url 'recipes:recipe_update' recipe_id=recipe.id %}" class="btn btn-sm btn-outline-secondary">
+                        Редактировать
+                    </a>
+                    <form method="post" action="{% url 'recipes:recipe_archive' recipe_id=recipe.id %}" class="d-inline">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-sm btn-outline-danger">
+                            В архив
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </article>
+    {% empty %}
+        <div class="alert alert-light border text-center py-4">
+            Активных рецептов по выбранным условиям нет.
+        </div>
+    {% endfor %}
+</div>
+
+{% if is_paginated %}
+<nav aria-label="Навигация по страницам" class="mt-4">
+    <ul class="pagination justify-content-center">
+        {# Переход на предыдущую страницу с сохранением фильтров #}
+        {% if page_obj.has_previous %}
+            <li class="page-item">
+                <a class="page-link" href="{% querystring page=page_obj.previous_page_number %}">
+                    Назад
+                </a>
+            </li>
+        {% endif %}
+
+        {# Вывод номеров страниц #}
+        {% for page_number in page_obj.paginator.page_range %}
+            <li class="page-item {% if page_number == page_obj.number %}active{% endif %}">
+                {% if page_number == page_obj.number %}
+                    <span class="page-link">{{ page_number }}</span>
+                {% else %}
+                    <a class="page-link" href="{% querystring page=page_number %}">
+                        {{ page_number }}
+                    </a>
+                {% endif %}
+            </li>
+        {% endfor %}
+
+        {# Переход на следующую страницу #}
+        {% if page_obj.has_next %}
+            <li class="page-item">
+                <a class="page-link" href="{% querystring page=page_obj.next_page_number %}">
+                    Вперёд
+                </a>
+            </li>
+        {% endif %}
+    </ul>
+</nav>
+{% endif %}
+{% endblock %}

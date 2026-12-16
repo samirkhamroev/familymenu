@@ -1,0 +1,63 @@
+{% load static %}
+<nav class="nav align-items-center flex-wrap gap-1">
+    <a class="navbar-brand fw-bold text-primary me-3 d-flex align-items-center gap-2 text-decoration-none" href="{% url 'index' %}">
+        <span class="brand-icon">🍲</span>
+        <span>{{ site_name|default:"Семейное меню" }}</span>
+    </a>
+
+    <a class="nav-link" href="{% url 'index' %}">
+        Главная
+    </a>
+
+    <a class="nav-link" href="{% url 'dishes:list' %}">
+        Блюда ({{ dishes_count|default:0 }})
+    </a>
+
+    <a class="nav-link" href="{% url 'recipes:recipes' %}">
+        Мои рецепты
+    </a>
+
+    <a class="nav-link" href="{% url 'recipes:statistics' %}">
+        Статистика
+    </a>
+
+    <a class="nav-link" href="{% url 'about' %}">
+        О проекте
+    </a>
+
+    <div class="ms-auto d-flex align-items-center flex-wrap gap-2">
+        {% if user.is_authenticated %}
+            {% if is_manager %}
+                <span class="badge text-bg-warning">Менеджер семьи</span>
+            {% endif %}
+            {% if user.family %}
+                <span class="badge text-bg-info">Семья: {{ user.family.name }}</span>
+            {% endif %}
+            <span class="nav-link fw-semibold text-dark px-2">
+                {{ user.name|default:user.username }}
+            </span>
+
+            <a class="nav-link px-2" href="{% url 'users:profile' %}">
+                Мой профиль
+            </a>
+
+            <a class="nav-link px-2" href="{% url 'users:password_change' %}">
+                Сменить пароль
+            </a>
+
+            <form method="post" action="{% url 'users:logout' %}" class="d-inline">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-outline-secondary btn-sm">
+                    Выйти
+                </button>
+            </form>
+        {% else %}
+            <a class="nav-link" href="{% url 'users:login' %}">
+                Войти
+            </a>
+            <a class="btn btn-primary btn-sm" href="{% url 'users:register' %}">
+                Регистрация
+            </a>
+        {% endif %}
+    </div>
+</nav>

@@ -1,0 +1,67 @@
+/* Основные стили проекта «Семейное меню» */
+body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.brand-icon {
+    font-size: 1.4rem;
+}
+
+.hero-card {
+    background: linear-gradient(135deg, #fff8f0 0%, #eef6ff 100%);
+    border: 1px solid #e3eaf3;
+    border-radius: 1rem;
+}
+
+.dish-card,
+.recipe-card {
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    border-radius: 0.75rem;
+}
+
+.dish-card:hover,
+.recipe-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.08);
+}
+
+.dish-thumb {
+    height: 190px;
+    object-fit: cover;
+    width: 100%;
+    border-top-left-radius: 0.75rem;
+    border-top-right-radius: 0.75rem;
+}
+
+.dish-placeholder {
+    height: 190px;
+    background: linear-gradient(135deg, #fde8d7, #f9d5b5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    border-top-left-radius: 0.75rem;
+    border-top-right-radius: 0.75rem;
+}
+
+/* Поля форм авторизации, регистрации и сброса пароля (ПР14) */
+form input[type="text"],
+form input[type="email"],
+form input[type="password"],
+form input[type="number"],
+form input[type="date"],
+form select,
+form textarea {
+    display: block;
+    width: 100%;
+    padding: 0.375rem 0.75rem;
+    font-size: 1rem;
+    border: 1px solid #dee2e6;
+    border-radius: 0.375rem;
+    background-color: #fff;
+}
+
+form input[type="checkbox"] {
+    width: auto;
+    display: inline-block;
+}

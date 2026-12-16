@@ -1,0 +1,27 @@
+# Python / Virtual environment
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Django / Database / Media / Local emails
+db.sqlite3
+db.sqlite3-journal
+media/
+sent_emails/
+*.log
+
+# Testing / Linters
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Методические материалы контрольных (локальные PDF)
+файлы пратических работ(контрольных)/

@@ -1,0 +1,7 @@
+{% if status == "active" %}
+    <span class="badge text-bg-success">Активный</span>
+{% elif status == "draft" %}
+    <span class="badge text-bg-secondary">Черновик</span>
+{% else %}
+    <span class="badge text-bg-warning">В архиве</span>
+{% endif %}

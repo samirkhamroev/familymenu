@@ -1,0 +1,12 @@
+{% extends "homepage/base.html" %}
+
+{% block content %}
+<div class="text-center py-5">
+    <div class="display-1 fw-bold text-secondary">404</div>
+    <h1 class="h3 fw-bold mb-3">Страница или запись не найдена</h1>
+    <p class="text-muted mb-4">
+        Запрошенный адрес не существует либо у вас нет доступа к этому объекту.
+    </p>
+    <a href="{% url 'index' %}" class="btn btn-primary">Вернуться на главную</a>
+</div>
+{% endblock %}

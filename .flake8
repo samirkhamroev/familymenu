@@ -1,0 +1,10 @@
+[flake8]
+max-line-length = 100
+exclude =
+    venv,
+    .venv,
+    __pycache__,
+    */migrations/*,
+    .pytest_cache,
+    sent_emails,
+    media

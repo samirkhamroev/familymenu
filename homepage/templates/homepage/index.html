@@ -1,0 +1,75 @@
+{% extends "homepage/base.html" %}
+
+{% block content %}
+<section class="hero-card p-4 p-md-5 mb-4 shadow-sm">
+    <div class="row align-items-center g-4">
+        <div class="col-lg-8">
+            <span class="badge text-bg-primary mb-2">Семейная кулинарная книга</span>
+            <h1 class="display-6 fw-bold mb-3">{{ title|default:"Семейное меню" }}</h1>
+            <p class="lead text-secondary mb-4">
+                Храните любимые блюда вашей семьи, добавляйте проверенные рецепты с ингредиентами,
+                отслеживайте время приготовления и статистику домашнего меню.
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+                <a href="{% url 'dishes:list' %}" class="btn btn-primary btn-lg">
+                    Перейти к каталогу блюд
+                </a>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'recipes:recipes' %}" class="btn btn-outline-primary btn-lg">
+                        Мои рецепты
+                    </a>
+                    <a href="{% url 'recipes:recipe_create' %}" class="btn btn-success btn-lg">
+                        + Добавить рецепт
+                    </a>
+                {% else %}
+                    <a href="{% url 'users:register' %}" class="btn btn-outline-primary btn-lg">
+                        Создать аккаунт
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+        <div class="col-lg-4 text-center">
+            <div class="p-4 bg-white rounded-4 shadow-sm border">
+                <div class="display-3 mb-2">🥘</div>
+                <h2 class="h5 fw-bold mb-1">Блюд в каталоге: {{ dishes_count|default:0 }}</h2>
+                <p class="text-muted small mb-0">
+                    Общий каталог семейных блюд, индивидуальные рецепты, учёт ингредиентов и порций.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="row g-4">
+    <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body">
+                <h3 class="h5 fw-bold">👨‍👩‍👧‍👦 Семьи и профили</h3>
+                <p class="text-muted mb-0">
+                    Объединяйте участников в семьи, управляйте личным профилем и разграничивайте права доступа.
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body">
+                <h3 class="h5 fw-bold">🍲 Каталог блюд</h3>
+                <p class="text-muted mb-0">
+                    Завтраки, супы, горячие блюда, салаты, выпечка и десерты с фотографиями и удобным поиском.
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body">
+                <h3 class="h5 fw-bold">📖 Рецепты и ингредиенты</h3>
+                <p class="text-muted mb-0">
+                    Пошаговые рецепты со статусами (активный, черновик, архив), фильтрацией и составом ингредиентов.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
